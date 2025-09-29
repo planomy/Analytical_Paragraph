@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Paragraph Writer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for highlighting */
+        .highlight-weak { background-color: #f87171; color: #333; font-weight: 600; padding: 1px 3px; border-radius: 4px; } /* Red */
+        .highlight-stop { background-color: #facc15; color: #333; padding: 1px 3px; border-radius: 4px; } /* Yellow */
+        .highlight-basic { background-color: #22d3ee; color: #333; padding: 1px 3px; border-radius: 4px; } /* Cyan */
+        
+        /* Ensure the textarea height adjusts nicely */
+        textarea {
+            resize: vertical;
+            min-height: 60px; /* Slightly taller minimum height */
+        }
+
+        /* Styling for the A-G input sections - Unified Blue Style */
+        .input-section {
+            border-left: 4px solid;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            border-color: #3b82f6; /* Blue 500 for consistency */
+            background-color: #eff6ff; /* Blue 50 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left-width: 8px; /* Thicker left accent border */
+            padding-top: 0.5rem;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 sm:p-8 font-sans">
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl p-6 md:p-10">
+
+        <!-- Header and Essay Question Input -->
+        <header class="mb-8 pb-4 border-b border-gray-200">
+            <h1 class="text-3xl font-extrabold text-blue-700 mb-2">Analytical Paragraph Scaffold 📝</h1>
+            <p class="text-gray-600">Structure your analytical paragraph using the A-G framework below. Watch the live preview and analysis panel for instant feedback!</p>
+            <div class="mt-4">
+                <label for="essay-question" class="block text-sm font-medium text-gray-700 mb-1">Essay Question / Prompt:</label>
+                <input type="text" id="essay-question" placeholder="Enter your essay question here (e.g., “Discuss how Shakespeare uses Lady Macbeth to explore the corrupting influence of power.”)" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-800">
+            </div>
+        </header>
+
+        <!-- Main Content: Single Column Flow -->
+        <main class="space-y-10">
+            
+            <!-- Structural Inputs (A–G) Section -->
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Structural Inputs (A–G)</h2>
+
+                <div id="input-container" class="space-y-6">
+
+                    <!-- A: Topic Sentence -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">A (1 Sentence): Introduce your point.</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: Lady Macbeth’s initial portrayal in Macbeth highlights her relentless pursuit of power and the authority that comes with it.</p>
+                        <textarea data-section="A" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Topic Sentence here..."></textarea>
+                    </div>
+
+                    <!-- B: Elaboration/Explanation (UPDATED to 2-3 Sentences) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">B (2-3 Sentences): Explain in depth what you mean by your point.</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: Shakespeare introduces her as a character whose ambition is aggressive, showing the extraordinary lengths she is prepared to go to secure dominance. Rather than aspiring for her husband to be a noble ruler, Lady Macbeth desires the crown for her own elevation, a pursuit so intense that she willingly challenges long-established Elizabethan values.</p>
+                        <textarea data-section="B" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Elaboration/Explanation here..."></textarea>
+                    </div>
+
+                    <!-- C: Context & Quote (UPDATED to 2-3 Sentences) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">C (2-3 Sentences): Provide context for your quote and seamlessly add the quote.</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: When urging Macbeth to commit regicide, Lady Macbeth’s language conveys her ruthless dedication. In one chilling moment, she declares that she would kill her own child rather than break a promise: “I would, while it was smiling in my face, have pluck’d my nipple from his boneless gums and dash’d the brains out.”</p>
+                        <textarea data-section="C" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Context and Quote here..."></textarea>
+                    </div>
+
+                    <!-- D: Analysis/Explanation of Quote (UPDATED to 1-2 Sentences) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">D (1-2 Sentences): Explain how the quote supports your point.</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: This shocking imagery reinforces her extreme obsession with power and willingness to abandon natural maternal instincts, ensuring the audience perceives her as a figure consumed by ambition.</p>
+                        <textarea data-section="D" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Analysis/Explanation here..."></textarea>
+                    </div>
+                    
+                    <!-- E: Impact on Reader (New Content) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">E (1 Sentence): Explain how this impacts the reader. (Link back to topic sentence)</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: Through this speech, Shakespeare ensures the audience perceives Lady Macbeth as a figure consumed by ambition.</p>
+                        <textarea data-section="E" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Reader Impact sentence here..."></textarea>
+                    </div>
+
+                    <!-- F: Author's Motivation/Purpose (New Content) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">F (1 Sentence): Explain the author's motivation behind all this. (Link back to topic sentence)</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: Her determination intensifies the dramatic tension and reveals the dangerous consequences of unchecked desire.</p>
+                        <textarea data-section="F" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Author's Purpose sentence here..."></textarea>
+                    </div>
+
+                    <!-- G: Sum Up/Reinforce Point (New Content) -->
+                    <div class="input-section">
+                        <label class="block text-sm font-bold text-blue-700 mb-2">G (1 Sentence): Sum up everything you just wrote reinforcing your point.</label>
+                        <p class="text-xs text-gray-600 italic mb-2 bg-blue-200 p-2 rounded-md border-b border-blue-300">Exemplar: By presenting such a radical rejection of natural order, Shakespeare encourages the audience to reflect on the destructive effects of power when pursued without restraint.</p>
+                        <textarea data-section="G" class="input-area w-full px-3 py-2 border border-blue-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-800 bg-white" placeholder="Type your Concluding Sentence here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis and Key Section (Now below the inputs) -->
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-t pt-8 mt-2">Paragraph Preview & Analysis</h2>
+                
+                <!-- Word Counter -->
+                <div id="word-count-box" class="p-3 mb-4 rounded-lg shadow-md bg-gray-200">
+                    <p class="text-lg font-bold">Total Word Count: <span id="word-count" class="text-red-500">0</span> words</p>
+                    <p class="text-sm text-gray-700 mt-1">Target Range: <span id="target-range" class="font-semibold text-red-500">200–250 words</span> (Keep writing!)</p>
+                </div>
+                
+                <!-- Highlighted Preview -->
+                <div class="bg-gray-50 p-4 border border-gray-300 rounded-lg shadow-inner mb-6">
+                    <p id="paragraph-preview" class="text-gray-900 leading-relaxed whitespace-pre-wrap min-h-[200px]"></p>
+                </div>
+
+                <!-- Key and Remediation Advice -->
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">🔑 Highlighting Key and Writing Advice</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="p-3 rounded-lg border border-red-200 bg-red-50">
+                        <span class="highlight-weak border-red-400 border px-1">Red Highlight</span>: **Passive/Weak Verbs & Contractions**
+                        <br> **Fix-It:** Re-write the sentence to use a stronger **active verb**. Always expand contractions (e.g., 's $\rightarrow$ is).
+                    </li>
+                    <li class="p-3 rounded-lg border border-yellow-200 bg-yellow-50">
+                        <span class="highlight-stop border-yellow-400 border px-1">Yellow Highlight</span>: **Stop Words (Overused Common Words)**
+                        <br> **Fix-It:** Combine sentences or rephrase to be more **direct and concise**. Too many stop words can make writing dull.
+                    </li>
+                    <li class="p-3 rounded-lg border border-cyan-200 bg-cyan-50">
+                        <span class="highlight-basic border-cyan-400 border px-1">Cyan Highlight</span>: **Basic Words (Colloquial/Vague)**
+                        <br> **Fix-It:** **Upgrade your vocabulary.** Replace simple words (like 'good' or 'thing') with precise, academic terminology (e.g., 'effective' or 'device').
+                    </li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- Word Lists for Highlighting ---
+
+        // 1. Passive/Weak Verb and Contraction List (Red Highlight)
+        const WEAK_WORDS = new Set([
+            'is', 'are', 'was', 'were', 'has', 'had', 'have', 'be', 'been', 'being', 
+            // Contractions (expanded for easy checking)
+            '\'s', '\'re', 'n\'t', '\'ll', '\'d', '\'ve',
+            // Common written contractions 
+            'its', 'i\'m', 'you\'re', 'he\'s', 'she\'s', 'it\'s', 'we\'re', 'they\'re', 'i\'ve', 'you\'ve', 'we\'ve', 'they\'ve', 'i\'d', 'you\'d', 'he\'d', 'she\'d', 'we\'d', 'they\'d', 'i\'ll', 'you\'ll', 'he\'ll', 'she\'ll', 'we\'ll', 'they\'ll',
+            'cannot', 'don\'t', 'doesn\'t', 'didn\'t', 'won\'t', 'wouldn\'t', 'can\'t', 'couldn\'t', 'shouldn\'t', 'mightn\'t', 'mustn\'t', 'isn\'t', 'aren\'t', 'wasn\'t', 'weren\'t', 'hasn\'t', 'haven\'t', 'hadn\'t'
+        ].map(word => word.toLowerCase()));
+
+        // 2. Stop Word List (Yellow Highlight) - Common articles, prepositions, pronouns, conjunctions
+        const STOP_WORDS = new Set([
+            'the', 'a', 'an', 'in', 'on', 'at', 'for', 'with', 'about', 'between', 'through', 'from', 'of', 
+            'and', 'but', 'or', 'as', 'if', 'because', 'while', 'where', 'when', 'who', 'whom', 'what', 'which', 
+            'why', 'how', 'it', 'its', 'their', 'his', 'her', 'my', 'your', 'our', 'they', 'them', 'us', 'we', 
+            'i', 'you', 'any', 'all', 'both', 'either', 'neither', 'no', 'yes', 'up', 'down', 'over', 'under', 
+            'just', 'only', 'then', 'once', 'always', 'never', 'sometimes', 'before', 'after', 'to', 'would', 
+            'could', 'should', 'may', 'might', 'must', 'shall', 'will', 'so', 'too', 'very', 'much', 'more', 
+            'less', 'many', 'few', 'some', 'such', 'this', 'that', 'these', 'those', 'also', 'therefore', 
+            'thus', 'hence', 'moreover', 'furthermore', 'yet', 'nor', 'since'
+        ].map(word => word.toLowerCase()));
+
+        // 3. Basic Word List (Cyan Highlight) - Vague or colloquial words
+        const BASIC_WORDS = new Set([
+            'say', 'says', 'said', 'get', 'got', 'goes', 'going', 'went', 'good', 'bad', 'happy', 'sad', 'big', 
+            'small', 'tiny', 'very', 'really', 'truly', 'lots', 'lot', 'nice', 'pretty', 'beautiful', 'ugly', 
+            'smart', 'dumb', 'stupid', 'easy', 'hard', 'tough', 'thing', 'stuff', 'put', 'take', 'make', 'look', 
+            'see', 'feel', 'want', 'show', 'tell', 'think', 'know', 'awesome', 'cool', 'amazing', 'great', 
+            'okay', 'new', 'old', 'kind', 'idea', 'fun', 'important', 'happen', 'maybe', 'mean', 'must', 
+            'sure', 'better', 'move', 'run', 'walk', 'help', 'give', 'try', 'use', 'work', 'seem', 'sound', 
+            'turn', 'come', 'go', 'like', 'basically', 'actually', 'feelings', 'feeling', 'believe', 'believes',
+            'believeing', 'prove', 'proves', 'provide', 'provides', 'demonstrates' 
+        ].map(word => word.toLowerCase()));
+
+
+        const inputAreas = document.querySelectorAll('.input-area');
+        const previewEl = document.getElementById('paragraph-preview');
+        const wordCountEl = document.getElementById('word-count');
+        const targetRangeEl = document.getElementById('target-range');
+        const wordCountBox = document.getElementById('word-count-box');
+
+        // Main function to run analysis on all inputs
+        function updateAnalysis() {
+            let combinedText = '';
+            
+            // Combine text from all inputs, adding two spaces for separation
+            inputAreas.forEach(textarea => {
+                const sectionContent = textarea.value.trim();
+                if (sectionContent) {
+                    combinedText += sectionContent + '  '; 
+                }
+            });
+
+            // 1. Calculate Word Count
+            const words = combinedText.split(/\s+/).filter(word => word.length > 0);
+            const wordCount = words.length;
+            wordCountEl.textContent = wordCount;
+
+            // Update Word Count Styling
+            const isTargetMet = wordCount >= 200 && wordCount <= 250;
+            const statusColor = isTargetMet ? 'text-green-600' : 'text-red-500';
+            const statusText = isTargetMet ? 'Target ACHIEVED! 🎉' : 
+                               wordCount < 200 ? 'Too short. Keep writing!' : 'Too long. Edit for conciseness.';
+            
+            wordCountEl.className = statusColor;
+            targetRangeEl.className = `font-semibold ${statusColor}`;
+            targetRangeEl.textContent = `200–250 words (${statusText})`;
+            wordCountBox.classList.remove('bg-gray-200', 'bg-green-100', 'bg-red-100', 'bg-gray-100');
+            wordCountBox.classList.add(isTargetMet ? 'bg-green-100' : wordCount < 200 ? 'bg-red-100' : 'bg-gray-100');
+
+
+            // 2. Apply Highlighting
+            let highlightedHtml = words.map(word => {
+                // Remove punctuation for reliable word check, but keep the punctuation to re-add
+                const cleanWord = word.replace(/['",.;:!?()[\]{}“\”]/g, '').toLowerCase();
+                
+                let highlightClass = '';
+
+                if (WEAK_WORDS.has(cleanWord) || WEAK_WORDS.has(cleanWord.replace('\'', '').replace(/['",.;:!?()[\]{}“\”]/g, ''))) {
+                    // Check for weak words, handling apostrophes by checking both 'word' and 'word\'s' forms
+                    highlightClass = 'highlight-weak';
+                } else if (STOP_WORDS.has(cleanWord)) {
+                    highlightClass = 'highlight-stop';
+                } else if (BASIC_WORDS.has(cleanWord)) {
+                    highlightClass = 'highlight-basic';
+                }
+
+                if (highlightClass) {
+                    return `<span class="${highlightClass}">${word}</span>`;
+                }
+                return word;
+            }).join(' ');
+
+            previewEl.innerHTML = highlightedHtml;
+        }
+
+        // Attach event listener to all input areas
+        inputAreas.forEach(textarea => {
+            textarea.addEventListener('input', updateAnalysis);
+        });
+
+        // Run analysis on load for initial state (and in case of browser autofill)
+        window.addEventListener('load', updateAnalysis);
+    </script>
+</body>
+</html>
